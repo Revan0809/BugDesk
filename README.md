@@ -10,6 +10,8 @@ BugDesk is a small MERN application that helps developers report defects, priori
 - See counts by status across all issues.
 - Persist records in MongoDB, with created/updated timestamps.
 - Client-side form checks, server-side validation, error feedback and deletion confirmation.
+- Sort issues by newest, oldest, highest and lowest priority.
+- Trim form inputs and display inline validation errors.
 
 ## Stack & architecture
 React + Vite (frontend), Node.js + Express (REST API), MongoDB + Mongoose (storage), plain CSS (styling).
@@ -67,16 +69,31 @@ Validation: title 3–100 characters; description 5–1000; enumerated status an
 
 ## AI Development Experience
 
-ChatGPT assisted with the initial MERN scaffold.
-I used Frigga CodeZero with OpenRouter for:
+ChatGPT assisted with the initial MERN application scaffold.
+Frigga CodeZero was used with OpenRouter during development
+for application analysis, feature implementation and testing.
 
-1. Application architecture analysis.
-2. Date and priority sorting in App.jsx.
-3. Improved frontend validation in IssueForm.jsx.
-4. Additional validation edge-case tests.
+| Activity | How Code0 helped | Independent verification | Outcome |
+|---|---|---|---|
+| Architecture analysis | Explained components, APIs, database models and application data flow. | Reviewed the project structure and ran the application. | Improved understanding of the MERN architecture. |
+| Sorting functionality | Added date-based and priority-based sorting in App.jsx. | Confirmed the sorting dropdown appeared on the dashboard. | Added four sorting options. |
+| Form validation | Improved input trimming and inline validation in IssueForm.jsx. | Ran the production build successfully. | Improved frontend validation and error feedback. |
+| Testing | Added edge-case tests for whitespace, character limits and invalid data types. | Reviewed the added test cases and ran final tests. | Expanded validation test coverage. |
 
-I verified the application's database connectivity,
-dashboard rendering and production build.
+## Development Challenges
+
+During development, MongoDB Atlas presented authentication
+and DNS connectivity issues. These were investigated using
+DNS resolution and network connectivity tests.
+
+The application was subsequently configured to use a local
+MongoDB Community Server for reliable local development.
+
+## Dependency Security
+
+The dependency audit reported zero known vulnerabilities
+after updating Mongoose. The React production build also
+completed successfully.
 
 ## Screenshots / demonstration
 Add your own screenshots to `docs/screenshots/` after running the app. Include a screenshot of the dashboard with sample or test issues and one of the issue creation form. Replace this placeholder with Markdown image links pointing to those files, or include a short demonstration link.
