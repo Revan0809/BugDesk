@@ -13,6 +13,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
   const [priority, setPriority] = useState('All');
+  const [sort, setSort] = useState('newest');
   const [editor, setEditor] = useState(null);
   const [deleting, setDeleting] = useState(null);
   async function load() {
@@ -24,11 +25,25 @@ export default function App() {
   }
   useEffect(() => { load(); }, []);
   const search = query.trim().toLowerCase();
-  const visible = issues.filter(issue =>
-    (status === 'All' || issue.status === status) &&
-    (priority === 'All' || issue.priority === priority) &&
-    (issue.title.toLowerCase().includes(search) || issue.description.toLowerCase().includes(search))
-  );
+  const visible = issues
+    .filter(issue =>
+      (status === 'All' || issue.status === status) &&
+      (priority === 'All' || issue.priority === priority) &&
+      (issue.title.toLowerCase().includes(search) || issue.description.toLowerCase().includes(search))
+    )
+    .sort((a, b) => {
+      if (sort === 'newest') return b.createdAt - a.createdAt;
+      if (sort === 'oldest') return a.createdAt - b.createdAt;
+      if (sort === 'priority-high') {
+        return (a.priority === 'High' || a.priority === 'Critical') && (b.priority === 'Low' || b.priority === 'Medium') ? -1 : 
+               (a.priority === 'Low' || a.priority === 'Medium') && (b.priority === 'High' || b.priority === 'Critical') ? 1 : 0;
+      }
+      if (sort === 'priority-low') {
+        return (a.priority === 'Low' || a.priority === 'Medium') && (b.priority === 'High' || b.priority === 'Critical') ? -1 : 
+               (a.priority === 'High' || a.priority === 'Critical') && (b.priority === 'Low' || b.priority === 'Medium') ? 1 : 0;
+      }
+      return 0;
+    });
   async function save(form) {
     const existing = editor.issue;
     const issue = existing ? await api.update(existing._id, form) : await api.create(form);
@@ -65,6 +80,7 @@ export default function App() {
           <label className="search-label">Search<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search issues…"/></label>
           <label>Status<select value={status} onChange={e => setStatus(e.target.value)}><option value="All">All statuses</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
           <label>Priority<select value={priority} onChange={e => setPriority(e.target.value)}><option value="All">All priorities</option>{priorities.map(p => <option key={p}>{p}</option>)}</select></label>
+          <label>Sort by<select value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="priority-high">Highest Priority First</option><option value="priority-low">Lowest Priority First</option></select></label>
           <button className="secondary clear" onClick={() => {setQuery('');setStatus('All');setPriority('All');}}>Clear filters</button>
         </div>
         {loading ? <p className="empty">Loading issues…</p> : error && !issues.length ? <p className="empty">Cannot load issues. Check the API and database, then retry.</p> : !visible.length ? <div className="empty"><h3>{issues.length ? 'No matching issues' : 'No issues yet'}</h3><p>{issues.length ? 'Try changing your filters.' : 'Select New issue to report your first bug.'}</p></div> :

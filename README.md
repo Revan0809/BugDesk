@@ -64,9 +64,19 @@ Validation: title 3–100 characters; description 5–1000; enumerated status an
 - `npm run build` checks the React production build.
 - Follow the manual workflow tests in [docs/TESTING.md](docs/TESTING.md) and replace pending entries with actual results.
 
-## AI development experience
-This initial scaffold was prepared with ChatGPT. The assessment also requires genuine use of the Code0 VS Code extension.
-Follow [docs/CODE0.md](docs/CODE0.md) and complete 3–5 actual development activities using Code0. Summarize what it helped with, what you independently verified and the final outcome in this section. Do not claim unperformed activities or tests.
+
+## AI Development Experience
+
+ChatGPT assisted with the initial MERN scaffold.
+I used Frigga CodeZero with OpenRouter for:
+
+1. Application architecture analysis.
+2. Date and priority sorting in App.jsx.
+3. Improved frontend validation in IssueForm.jsx.
+4. Additional validation edge-case tests.
+
+I verified the application's database connectivity,
+dashboard rendering and production build.
 
 ## Screenshots / demonstration
 Add your own screenshots to `docs/screenshots/` after running the app. Include a screenshot of the dashboard with sample or test issues and one of the issue creation form. Replace this placeholder with Markdown image links pointing to those files, or include a short demonstration link.

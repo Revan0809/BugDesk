@@ -3,6 +3,10 @@ export const statuses = ['Open', 'In Progress', 'Resolved'];
 export const priorities = ['Low', 'Medium', 'High', 'Critical'];
 const blank = { title: '', description: '', status: 'Open', priority: 'Medium' };
 
+function trim(value) {
+  return value?.trim() ?? '';
+}
+
 export default function IssueForm({ issue, onSave, onCancel }) {
   const [form, setForm] = useState(issue ? { title: issue.title, description: issue.description, priority: issue.priority, status: issue.status } : blank);
   const [error, setError] = useState('');
@@ -14,7 +18,18 @@ export default function IssueForm({ issue, onSave, onCancel }) {
     setSaving(true);
     setError('');
     setFields({});
-    try { await onSave(form); }
+    const trimmedTitle = trim(form.title);
+    const trimmedDesc = trim(form.description);
+    const errors = {};
+    if (trimmedTitle.length < 3 || trimmedTitle.length > 100) errors.title = 'Must be 3–100 characters.';
+    if (trimmedDesc.length < 5 || trimmedDesc.length > 1000) errors.description = 'Must be 5–1000 characters.';
+    if (Object.keys(errors).length > 0) {
+      setError('Check the issue fields.');
+      setFields(errors);
+      setSaving(false);
+      return;
+    }
+    try { await onSave({ ...form, title: trimmedTitle, description: trimmedDesc }); }
     catch (err) { setError(err.message); setFields(err.fields || {}); }
     finally { setSaving(false); }
   }
